@@ -1,0 +1,16 @@
+id,name,modality,size,language,source_url,description
+data_chestxray,ChestXray14,影像,112120,EN,https://nihcc.app.box.com/v/ChestXray8-NIHCC,胸部X光14种疾病标注数据集
+data_mimic_cxr,MIMIC-CXR,影像,377110,EN,https://physionet.org/content/mimic-cxr,麻省理工胸部X光+放射报告
+data_chexpert,CheXpert,影像,224316,EN,https://stanfordmlgroup.github.io/competitions/chexpert,斯坦福胸部X光不确定标签数据集
+data_braTS,BraTS,影像,660,EN,http://braintumorsegmentation.org,脑肿瘤MRI分割挑战赛数据集
+data_lidc,LIDC-IDRI,影像,1018,EN,https://wiki.cancerimagingarchive.net/display/Public/LIDC-IDRI,肺部CT结节标注数据集
+data_isic,ISIC,影像,25000+,EN,https://www.isic-archive.com,皮肤镜图像多分类数据集
+data_mimic3,MIMIC-III,NLP,40000+,EN,https://physionet.org/content/mimiciii,重症监护电子病历自由文本
+data_mimic4,MIMIC-IV,NLP,50000+,EN,https://physionet.org/content/mimiciv,新一代MIMIC数据库
+data_chip,CHIP,NLP,20000+,ZH,https://github.com/chip2022,中文医学信息处理挑战赛数据集
+data_cblue,CBLUE,NLP,20000+,ZH,https://github.com/CBLUE-benchmark,中文医疗语言理解评测基准
+data_tcia,TCIA,影像,50000+,EN,https://www.cancerimagingarchive.net,癌症影像档案库(多癌种)
+data_physionet,PhysioNet,信号,多模态,EN,https://physionet.org,生理信号与临床数据开放平台
+data_camelyon,CAMELYON,病理,1399,EN,https://camelyon17.grand-challenge.org,乳腺癌淋巴结转移检测数据集
+data_medqa,MedQA,问答,61000+,EN/中文,https://github.com/jind11/MedQA,医学考试问答数据集
+data_pubmed,PubMed,文献,3000万+,EN,https://pubmed.ncbi.nlm.nih.gov,生物医学文献摘要数据库

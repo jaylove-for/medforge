@@ -1,0 +1,13 @@
+id,name,type,url,description
+tool_monai,MONAI,Framework,https://monai.io,医疗影像AI开源框架(PyTorch)
+tool_nnunet,nnUNet,Framework,https://github.com/MIC-DKFZ/nnUNet,自适应的医学影像分割框架
+tool_pytorch,PyTorch,Framework,https://pytorch.org,主流深度学习框架
+tool_huggingface,HuggingFace,Platform,https://huggingface.co,模型库+数据集+训练平台
+tool_labelstudio,Label Studio,Tool,https://labelstud.io,开源数据标注工具
+tool_3dslicer,3D Slicer,Tool,https://www.slicer.org,医学影像可视化与处理
+tool_cornerstone,Cornerstone.js,Library,https://www.cornerstonejs.org,Web端DICOM渲染库
+tool_streamlit,Streamlit,Platform,https://streamlit.io,Python数据应用快速搭建
+tool_weights_biases,Weights & Biases,Platform,https://wandb.ai,机器学习实验跟踪与可视化
+tool_dvc,DVC,Tool,https://dvc.org,数据版本控制
+tool_neo4j,Neo4j,Database,https://neo4j.com,图数据库-知识图谱
+tool_fastapi,FastAPI,Framework,https://fastapi.tiangolo.com,Python高性能Web框架

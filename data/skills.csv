@@ -1,0 +1,31 @@
+id,name,category,level,description
+skill_python,Python编程,编程基础,1,Python语法、数据结构、面向对象编程
+skill_numpy,NumPy,科学计算,2,数值计算、数组操作、线性代数
+skill_pandas,Pandas,数据处理,2,数据清洗、转换、分析
+skill_ml,机器学习基础,机器学习,3,监督学习、无监督学习、模型评估
+skill_dl,深度学习,深度学习,4,CNN/RNN/Transformer、模型训练与调优
+skill_pytorch,PyTorch,框架,3,动态计算图、模型定义、训练循环
+skill_tensorflow,TensorFlow,框架,3,静态图、Keras API、模型部署
+skill_cv,计算机视觉,医学影像,4,图像分类、目标检测、语义分割
+skill_dicom,DICOM标准,医学影像,3,医学影像文件格式、PACS系统
+skill_med_imaging,医学影像基础,医学影像,2,CT/MRI/X光原理、影像解剖
+skill_monai,MONAI,医学影像,4,医疗影像深度学习框架
+skill_nlp,NLP基础,自然语言处理,3,分词、词向量、序列标注
+skill_clinical_nlp,临床NLP,医疗NLP,4,临床实体识别、关系抽取、病历结构化
+skill_llm,大语言模型,前沿,5,Transformer架构、预训练、微调
+skill_med_llm,医疗大模型,前沿,5,医疗领域微调、RAG、医学问答
+skill_sql,SQL,数据工程,2,查询、聚合、表设计
+skill_postgres,PostgreSQL,数据工程,3,关系数据库管理与优化
+skill_js,JavaScript,前端,2,ES6语法、DOM操作
+skill_react,React,前端,3,组件化开发、Hooks、状态管理
+skill_html_css,HTML/CSS,前端,1,网页结构与样式
+skill_git,Git,工具,1,版本控制、分支管理、协作
+skill_linux,Linux基础,工具,2,命令行、Shell脚本、服务器管理
+skill_docker,Docker,工具,3,容器化、镜像管理、部署
+skill_rest_api,REST API,后端,3,接口设计、HTTP协议、FastAPI
+skill_neo4j,Neo4j,数据工程,4,图数据库建模、Cypher查询
+skill_fastapi,FastAPI,后端,3,Python Web框架、自动文档、异步
+skill_data_viz,数据可视化,可视化,2,Matplotlib/ECharts/React Flow
+skill_regulation,医疗法规,领域知识,3,FDA/CE/NMPA审批、HIPAA合规
+skill_clinical_knowledge,临床基础知识,领域知识,2,解剖、病理、临床流程
+skill_biostat,生物统计学,数据分析,3,假设检验、生存分析、临床试验设计

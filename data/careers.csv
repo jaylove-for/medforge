@@ -1,0 +1,6 @@
+id,name,description,difficulty,category
+career_img_ai,医学影像AI工程师,使用深度学习和计算机视觉技术处理医学影像（CT/MRI/X光），开发辅助诊断系统,4,医学AI
+career_nlp_ai,医疗NLP工程师,处理电子病历、医学文献、临床文本，构建医疗知识图谱和问答系统,4,医学AI
+career_his_dev,医学信息系统开发,开发医院信息系统(HIS)、电子病历系统(EMR)、医疗数据平台,3,医疗信息化
+career_ai_pm,医疗AI产品经理,设计和管理医疗AI产品，理解临床需求和技术可行性,3,产品
+career_data_analyst,医疗数据分析师,使用统计和机器学习方法分析临床数据、生物数据，支持医学研究,3,数据分析

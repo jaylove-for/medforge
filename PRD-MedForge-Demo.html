@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MedForge Demo 版 — 暑假 MVP 开发蓝图</title>
+<style>
+  :root {
+    --bg:#fafaf9; --card:#fff; --text:#292524; --muted:#78716c;
+    --border:#e7e5e4; --accent:#059669; --accent-light:#ecfdf5;
+    --tag-bg:#f0fdf4; --tag-text:#065f46; --warn:#d97706; --warn-light:#fffbeb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0c0a09; --card:#1c1917; --text:#e7e5e4; --muted:#a8a29e;
+      --border:#44403c; --accent:#34d399; --accent-light:#022c22;
+      --tag-bg:#064e3b; --tag-text:#a7f3d0; --warn:#fbbf24; --warn-light:#1c1917;
+    }
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; max-width:900px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:30px; font-weight:800; letter-spacing:-0.5px; }
+  h2 { font-size:21px; font-weight:700; margin:40px 0 16px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+  h3 { font-size:16px; font-weight:600; margin:24px 0 10px; }
+  .subtitle { color:var(--muted); font-size:14px; margin-bottom:32px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px 24px; margin-bottom:16px; }
+  .highlight { background:var(--accent-light); border-left:3px solid var(--accent); padding:14px 18px; border-radius:0 8px 8px 0; margin:14px 0; }
+  .warn { background:var(--warn-light); border-left:3px solid var(--warn); padding:14px 18px; border-radius:0 8px 8px 0; margin:14px 0; }
+  .tag { display:inline-block; background:var(--tag-bg); color:var(--tag-text); padding:3px 10px; border-radius:5px; font-size:13px; font-weight:500; margin:2px 4px 2px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
+  th,td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--border); }
+  th { font-weight:600; color:var(--muted); font-size:12px; text-transform:uppercase; }
+  ul,ol { padding-left:20px; } li { margin:6px 0; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:600px) { .grid { grid-template-columns:1fr; } }
+  pre { background:var(--tag-bg); padding:12px 16px; border-radius:6px; font-size:13px; overflow-x:auto; line-height:1.5; }
+  code { font-family:"SF Mono","Cascadia Code",Consolas,monospace; font-size:13px; }
+  .flow { text-align:center; padding:20px; background:var(--tag-bg); border-radius:8px; font-family:monospace; font-size:13px; line-height:2.2; white-space:pre; margin:12px 0; }
+  .week { display:flex; gap:14px; margin:12px 0; align-items:flex-start; }
+  .week-num { flex-shrink:0; width:40px; height:40px; background:var(--accent); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:600px) { .two-col { grid-template-columns:1fr; } }
+  .checklist li { list-style:"☐ "; }
+  .checklist li.done { list-style:"✅ "; color:var(--muted); }
+</style>
+</head>
+<body>
+
+<p style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">MedForge Demo 版 · 暑假 MVP 开发蓝图 · 2026-06-18</p>
+<h1>MedForge — Demo 版</h1>
+<p class="subtitle">完整版 PRD 的子集 · 只追一条完整闭环 · 保证上线</p>
+
+<div class="warn">
+  <strong>⚠️ 核心原则：</strong>暑假结束时，宁可只做一条完美闭环，不做五个半成品。Demo 版的目标是<strong>上线、可演示、能讲清楚</strong>。
+</div>
+
+<!-- TOC -->
+<div class="card">
+  <h3 style="margin-top:0;">目录</h3>
+  <ol>
+    <li><a href="#s1">Demo 版唯一闭环</a></li>
+    <li><a href="#s2">砍掉的东西</a></li>
+    <li><a href="#s3">8 周计划</a></li>
+    <li><a href="#s4">知识图谱设计</a></li>
+    <li><a href="#s5">API 设计（精简）</a></li>
+    <li><a href="#s6">前端页面（4 页）</a></li>
+    <li><a href="#s7">推荐评分公式</a></li>
+    <li><a href="#s8">抖音同步计划</a></li>
+    <li><a href="#s9">验收标准</a></li>
+    <li><a href="#s10">Demo → 完整版 升级路径</a></li>
+  </ol>
+</div>
+
+<!-- S1 -->
+<h2 id="s1">1. Demo 版唯一闭环</h2>
+
+<div class="flow">
+┌─────────────────────────────────────────────────────────────┐
+│                     唯一闭环                                │
+│                                                             │
+│  用户打开首页                                                │
+│      ↓                                                     │
+│  点击「AI 职业规划」                                         │
+│      ↓                                                     │
+│  填写画像：专业 / 年级 / 目标岗位 / 技能自评                    │
+│      ↓                                                     │
+│  FastAPI 接收画像                                           │
+│      ↓                                                     │
+│  Neo4j 图谱查询：Career → Skill → Project → Dataset          │
+│      ↓                                                     │
+│  评分公式：排序推荐                                           │
+│      ↓                                                     │
+│  返回：Skill Gap + 3 条路线 + 3 个项目                        │
+│      ↓                                                     │
+│  React Flow 画布渲染学习路线（节点可点开展开资源）                │
+│      ↓                                                     │
+│  LLM 生成「你的医疗AI成长报告」                                │
+│      ↓                                                     │
+│  用户可截图 / 分享                                           │
+└─────────────────────────────────────────────────────────────┘
+</div>
+
+<div class="highlight">
+  <strong>为什么只做一条闭环？</strong><br>
+  一个人 8 周时间，全栈 + 图谱 + AI，精力必须聚焦。一条完整闭环做到 95 分 → 面试讲 15 分钟 → 简历核心竞争力。<br>
+  五个模块都 60 分 → 面试 3 分钟带过 → 泯然众人。
+</div>
+
+<!-- S2 -->
+<h2 id="s2">2. 砍掉的东西</h2>
+
+<div class="card">
+  <table>
+    <tr><th>功能</th><th>Demo 版</th><th>理由</th></tr>
+    <tr><td>用户注册 / 登录</td><td><span class="tag">砍掉</span></td><td>无用户系统也能跑完整闭环，画像不保存即可</td></tr>
+    <tr><td>学习进度追踪</td><td><span class="tag">砍掉</span></td><td>依赖用户系统，Demo 不需要</td></tr>
+    <tr><td>收藏功能</td><td><span class="tag">砍掉</span></td><td>同上</td></tr>
+    <tr><td>数据集库（交互版）</td><td><span class="tag">降为静态页</span></td><td>数据集列表 + 简单搜索，不接推荐引擎</td></tr>
+    <tr><td>工具库（交互版）</td><td><span class="tag">降为静态页</span></td><td>同上</td></tr>
+    <tr><td>开发者广场</td><td><span class="tag">砍掉</span></td><td>社区功能暑假绝对不做</td></tr>
+    <tr><td>PostgreSQL</td><td><span class="tag">砍掉</span></td><td>Demo 无用户系统，不需要业务数据库</td></tr>
+    <tr><td>LLM 复杂调优</td><td><span class="tag">简化</span></td><td>一个 prompt 模板，图谱结果 → 人话，不搞 chain</td></tr>
+  </table>
+</div>
+
+<div class="highlight">
+  <strong>Demo 版技术栈收缩为：</strong>Next.js + Tailwind + shadcn/ui + React Flow → FastAPI → Neo4j → LLM API（DeepSeek）<br>
+  <strong>不需要：</strong>PostgreSQL · 用户认证 · Docker · 复杂部署
+</div>
+
+<!-- S3 -->
+<h2 id="s3">3. 8 周计划</h2>
+
+<div class="week">
+  <div class="week-num">1</div>
+  <div>
+    <strong>数据准备 + Figma 低保真</strong>
+    <ul>
+      <li>整理种子数据：3 条路线 × 8 职业 × 40 技能 × 20 项目 × 20 数据集 × 15 工具</li>
+      <li>Neo4j 建 schema + 导入种子数据（CSV → Cypher LOAD CSV）</li>
+      <li>Figma 画 4 个页面低保真（首页 / 规划页 / 路线页 / 数据集页）</li>
+      <li>确认 LLM API key 可用（DeepSeek）</li>
+    </ul>
+    <strong>交付物：</strong>可查询的 Neo4j 图谱 · Figma 低保真 · 种子数据 Excel
+  </div>
+</div>
+
+<div class="week">
+  <div class="week-num">2</div>
+  <div>
+    <strong>前端骨架 + 首页 + 静态资源页</strong>
+    <ul>
+      <li>Next.js 项目初始化 + Tailwind + shadcn/ui + React Flow</li>
+      <li>Layout / Navbar / Footer</li>
+      <li>首页：Hero + 三大入口卡片（职业规划 / 路线浏览 / 数据集）</li>
+      <li>数据集库静态页：卡片列表 + 简单搜索</li>
+      <li>工具库静态页：分类卡片</li>
+      <li>所有数据硬编码在前端，不连后端</li>
+    </ul>
+    <strong>交付物：</strong>首页 + 数据集页 + 工具页 可访问
+  </div>
+</div>
+
+<div class="week">
+  <div class="week-num">3</div>
+  <div>
+    <strong>FastAPI 后端骨架 + Neo4j 查询</strong>
+    <ul>
+      <li>FastAPI 项目初始化</li>
+      <li>连接 Neo4j（neo4j Python driver）</li>
+      <li>实现 3 个核心 Cypher 查询：
+        <ol>
+          <li>给定职业 → 技能列表（按 importance 排序）</li>
+          <li>给定技能 → 相关项目 + 数据集</li>
+          <li>Skill Gap 计算：目标技能 - 已有技能</li>
+        </ol>
+      </li>
+      <li>3 个 API 端点返回假数据结构（JSON）</li>
+      <li>Swagger 自动文档可见</li>
+    </ul>
+    <strong>交付物：</strong>FastAPI 跑起来 · Swagger 可看到 3 个端点
+  </div>
+</div>
+
+<div class="week">
+  <div class="week-num">4</div>
+  <div>
+    <strong>前端 + 后端联调</strong>
+    <ul>
+      <li>职业规划页面：表单（专业/年级/目标/技能滑块）→ 调用 FastAPI → 展示结果</li>
+      <li>结果页初版：纯文本展示 Skill Gap + 推荐项目列表（不用 React Flow 先）</li>
+      <li>前后端 CORS 解决</li>
+      <li>错误处理：用户不选目标怎么办、API 挂了怎么提示</li>
+    </ul>
+    <strong>交付物：</strong>表单提交 → API 返回 → 页面展示，链路跑通
+  </div>
+</div>
+
+<div class="week">
+  <div class="week-num">5</div>
+  <div>
+    <strong>React Flow 学习路线可视化</strong>
+    <ul>
+      <li>自定义节点类型（SkillNode / ProjectNode / LockedNode）</li>
+      <li>后端 Python networkx 预计算节点坐标</li>
+      <li>FastAPI 返回 React Flow 格式的 nodes + edges JSON</li>
+      <li>点击节点 → 右侧面板展开资源（视频/文档/项目链接）</li>
+      <li>节点状态：已完成（绿）/ 学习中（蓝）/ 锁定（灰）</li>
+    </ul>
+    <strong>交付物：</strong>路线图可交互 · 节点可点击展开 · 移动端可缩放
+  </div>
+</div>
+
+<div class="week">
+  <div class="week-num">6</div>
+  <div>
+    <strong>评分推荐系统 + Skill Gap 分析</strong>
+    <ul>
+      <li>实现评分公式（规则版）：技能匹配 × 难度匹配 × 时间匹配 × 职业相关度</li>
+      <li>Skill Gap 可视化：雷达图或进度条展示已有 vs 需要的技能差距</li>
+      <li>推荐结果排序：Top 3 项目 + Top 3 数据集 + 推荐理由</li>
+      <li>推荐结果带上"为什么推荐"的标签（如"弥补 MONAI 技能缺口"）</li>
+    </ul>
+    <strong>交付物：</strong>输入画像 → 获得有质量的推荐列表 + 差距分析
+  </div>
+</div>
+
+<div class="week">
+  <div class="week-num">7</div>
+  <div>
+    <strong>LLM 接入 + AI 成长报告</strong>
+    <ul>
+      <li>DeepSeek API 对接</li>
+      <li>Prompt 模板：把结构化推荐结果 + 用户画像 → LLM → 人话报告</li>
+      <li>报告格式：Markdown → 前端渲染（react-markdown）</li>
+      <li>报告内容：个人现状分析 / 推荐学习路径 / 推荐项目 / 预计时间 / 鼓励语</li>
+      <li>LLM 失败时的降级方案：直接展示结构化结果</li>
+    </ul>
+    <strong>交付物：</strong>完整闭环：画像 → 图谱 → 评分 → LLM 报告
+  </div>
+</div>
+
+<div class="week">
+  <div class="week-num">8</div>
+  <div>
+    <strong>部署上线 + 整理产出</strong>
+    <ul>
+      <li>前端部署 Vercel</li>
+      <li>后端部署 Railway 或 Render</li>
+      <li>Neo4j AuraDB 免费实例</li>
+      <li>买域名 medforge.dev（可选）</li>
+      <li>GitHub README：项目介绍 + 架构图 + 技术栈 badge + Demo 截图</li>
+      <li>录制 2 分钟 Demo 视频（发抖音 / B站）</li>
+      <li>整理面试应答逐字稿</li>
+    </ul>
+    <strong>交付物：</strong>线上可访问 · README 完整 · Demo 视频
+  </div>
+</div>
+
+<!-- S4 -->
+<h2 id="s4">4. 知识图谱设计（Demo 版）</h2>
+
+<div class="card">
+  <h3>4.1 节点</h3>
+  <table>
+    <tr><th>Label</th><th>关键属性</th><th>Demo 数量</th></tr>
+    <tr><td><code>Career</code></td><td>id, name, description, difficulty</td><td>5（选你最熟的）</td></tr>
+    <tr><td><code>Skill</code></td><td>id, name, category, level</td><td>30+</td></tr>
+    <tr><td><code>Project</code></td><td>id, title, difficulty, duration(天), tech_stack[], description</td><td>15+</td></tr>
+    <tr><td><code>Dataset</code></td><td>id, name, modality, source_url, description</td><td>15+</td></tr>
+    <tr><td><code>Tool</code></td><td>id, name, type, url, description</td><td>10+</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>4.2 关系</h3>
+  <div class="flow" style="text-align:left;">
+Career ──[REQUIRES_SKILL]──→ Skill
+Skill  ──[PREREQUISITE]──→ Skill
+Skill  ──[PRACTICE_WITH]──→ Project
+Project──[USES_DATASET]──→ Dataset
+Project──[USES_TOOL]──→ Tool
+  </div>
+</div>
+
+<div class="card">
+  <h3>4.3 核心查询：从职业到完整推荐链</h3>
+  <pre><code>// 输入：目标职业 + 用户已有技能
+MATCH (c:Career {id: $career_id})-[r:REQUIRES_SKILL]->(s:Skill)
+WHERE NOT s.id IN $user_skills
+OPTIONAL MATCH (s)&lt;-[p_rel:PRACTICE_WITH]-(p:Project)
+OPTIONAL MATCH (p)-[d_rel:USES_DATASET]->(d:Dataset)
+RETURN s.name AS skill, s.level AS difficulty,
+       r.importance AS priority,
+       collect(DISTINCT p.title)[0..3] AS projects,
+       collect(DISTINCT d.name)[0..3] AS datasets
+ORDER BY r.importance DESC
+LIMIT 10</code></pre>
+  <p style="font-size:13px;color:var(--muted);margin-top:8px;">这就是整个推荐引擎的核心。一句话解释：<strong>找到目标职业需要的技能，排除你已经会的，每个技能关联找到练习项目和相关数据集。</strong></p>
+</div>
+
+<!-- S5 -->
+<h2 id="s5">5. API 设计（精简为 5 个）</h2>
+
+<div class="card">
+  <table>
+    <tr><th>方法</th><th>端点</th><th>说明</th></tr>
+    <tr><td><code>POST</code></td><td><code>/api/career-plan</code></td><td>核心：画像 → 图谱 → 评分 → 推荐结果（不含 LLM）</td></tr>
+    <tr><td><code>POST</code></td><td><code>/api/generate-report</code></td><td>将推荐结果 + 画像 → LLM → 人话报告</td></tr>
+    <tr><td><code>GET</code></td><td><code>/api/roadmap/{career_id}</code></td><td>获取 React Flow 格式的路线图节点+边</td></tr>
+    <tr><td><code>GET</code></td><td><code>/api/datasets</code></td><td>数据集列表（可选筛选参数）</td></tr>
+    <tr><td><code>GET</code></td><td><code>/api/tools</code></td><td>工具列表</td></tr>
+  </table>
+</div>
+
+<!-- S6 -->
+<h2 id="s6">6. 前端页面（4 个）</h2>
+
+<div class="card">
+  <table>
+    <tr><th>路由</th><th>页面</th><th>内容</th></tr>
+    <tr><td><code>/</code></td><td>首页</td><td>Hero 标题 + 一句话定位 + 三大入口卡片 + 页脚</td></tr>
+    <tr><td><code>/career-plan</code></td><td>AI 职业规划</td><td>表单 → 加载动画 → 结果报告（含 React Flow 路线 + LLM 报告）</td></tr>
+    <tr><td><code>/datasets</code></td><td>数据集库</td><td>搜索 + 分类筛选 + 卡片列表（静态数据）</td></tr>
+    <tr><td><code>/tools</code></td><td>工具库</td><td>分类卡片列表（静态数据）</td></tr>
+  </table>
+</div>
+
+<!-- S7 -->
+<h2 id="s7">7. 推荐评分公式</h2>
+
+<div class="card">
+  <pre><code>score = 0.40 × skill_match(project.required_skills, user.skills)
+      + 0.30 × difficulty_match(project.difficulty, user.skill_level)
+      + 0.20 × time_match(project.duration, user.available_time)
+      + 0.10 × career_relevance(project, user.target_career)</code></pre>
+  <p style="font-size:13px;color:var(--muted);margin-top:8px;">
+    纯规则评分，不训练模型。权重可以手动调，面试时能解释每一项的含义。
+  </p>
+</div>
+
+<!-- S8 -->
+<h2 id="s8">8. 抖音同步计划</h2>
+
+<div class="card">
+  <table>
+    <tr><th>周次</th><th>抖音主题</th><th>内容方向</th></tr>
+    <tr><td>第 1 周</td><td>"我发现医疗AI学习最大的问题不是不会学，而是不知道学什么"</td><td>痛点分享 + 项目立项</td></tr>
+    <tr><td>第 2-3 周</td><td>"我用知识图谱把职业、技能、项目连起来了"</td><td>Neo4j 可视化截图</td></tr>
+    <tr><td>第 4-5 周</td><td>"AI 根据你的专业和目标，自动规划学习路线"</td><td>React Flow 路线图 Demo</td></tr>
+    <tr><td>第 6-7 周</td><td>"用 AI 生成了一份我的医疗AI成长报告"</td><td>LLM 报告截图</td></tr>
+    <tr><td>第 8 周</td><td>"大一医学生 8 周做了一个医疗AI导航平台"</td><td>完整复盘 + 上线链接</td></tr>
+  </table>
+  <p style="font-size:13px;color:var(--muted);margin-top:8px;">
+    <strong>人设：</strong>"医学信息工程大一学生，用 AI 辅助完成项目"——真实、有成长感。<br>
+    <strong>不拍：</strong>代码屏幕 · 技术细节 · "今天写了 300 行"<br>
+    <strong>拍：</strong>用户痛点 · 产品演示 · 阶段性成果
+  </p>
+</div>
+
+<!-- S9 -->
+<h2 id="s9">9. 验收标准</h2>
+
+<div class="card">
+  <p>暑假结束时，以下 8 项必须全部完成：</p>
+  <ol>
+    <li>线上 Demo 可访问（Vercel + Railway + Neo4j Aura）</li>
+    <li>输入画像 → 得到 Skill Gap 分析 + 3 条路线 + 3 个项目 + LLM 报告</li>
+    <li>React Flow 路线图可交互（缩放/拖拽/点击展开）</li>
+    <li>数据集库 + 工具库静态页可浏览</li>
+    <li>GitHub README 完整（架构图 + 技术栈 + 截图）</li>
+    <li>一张系统架构图</li>
+    <li>一张知识图谱数据模型图</li>
+    <li>一个 2 分钟 Demo 视频</li>
+  </ol>
+</div>
+
+<!-- S10 -->
+<h2 id="s10">10. Demo → 完整版 升级路径</h2>
+
+<div class="card">
+  <table>
+    <tr><th>阶段</th><th>加什么</th><th>什么时候</th></tr>
+    <tr><td>Demo 版</td><td>唯一闭环（本文件）</td><td>暑假 8 周</td></tr>
+    <tr><td>v1.1</td><td>PostgreSQL + 用户注册登录 + 画像持久化</td><td>暑假后 2 周</td></tr>
+    <tr><td>v1.2</td><td>学习进度追踪 + 收藏</td><td>10 月</td></tr>
+    <tr><td>v1.3</td><td>更多路线 + 更多种子数据 + 图谱扩展</td><td>持续</td></tr>
+    <tr><td>v2.0</td><td>开发者广场 + 社区（如果早期有用户）</td><td>寒假</td></tr>
+  </table>
+</div>
+
+<p style="color:var(--muted);font-size:12px;text-align:center;margin-top:48px;">
+  MedForge Demo 版 · 暑假 MVP 开发蓝图 · 2026-06-18<br>
+  完整版 PRD：<code>PRD-MedForge.html</code>（同目录）
+</p>
+
+</body>
+</html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedForge PRD — 医疗AI成长引擎 · 产品需求文档</title>
+<style>
+  :root {
+    --bg: #fafaf9; --card: #ffffff; --text: #292524; --muted: #78716c;
+    --border: #e7e5e4; --accent: #059669; --accent-light: #ecfdf5;
+    --tag-bg: #f0fdf4; --tag-text: #065f46;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0a09; --card: #1c1917; --text: #e7e5e4; --muted: #a8a29e;
+      --border: #44403c; --accent: #34d399; --accent-light: #022c22;
+      --tag-bg: #064e3b; --tag-text: #a7f3d0;
+    }
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; background: var(--bg); color: var(--text); line-height:1.7; max-width:900px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:30px; font-weight:800; letter-spacing:-0.5px; margin-bottom:4px; }
+  h2 { font-size:21px; font-weight:700; margin:40px 0 16px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+  h3 { font-size:16px; font-weight:600; margin:24px 0 10px; }
+  .subtitle { color:var(--muted); font-size:14px; margin-bottom:32px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px 24px; margin-bottom:16px; }
+  .highlight { background:var(--accent-light); border-left:3px solid var(--accent); padding:14px 18px; border-radius:0 8px 8px 0; margin:14px 0; }
+  .tag { display:inline-block; background:var(--tag-bg); color:var(--tag-text); padding:3px 10px; border-radius:5px; font-size:13px; font-weight:500; margin:2px 4px 2px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
+  th, td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--border); }
+  th { font-weight:600; color:var(--muted); font-size:12px; text-transform:uppercase; }
+  ul, ol { padding-left:20px; } li { margin:6px 0; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:600px) { .grid { grid-template-columns:1fr; } }
+  .phase { display:flex; gap:14px; margin:12px 0; align-items:flex-start; }
+  .phase-num { flex-shrink:0; width:32px; height:32px; background:var(--accent); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:600px) { .two-col { grid-template-columns:1fr; } }
+  pre { background:var(--tag-bg); padding:12px 16px; border-radius:6px; font-size:13px; overflow-x:auto; line-height:1.5; }
+  code { font-family:"SF Mono","Cascadia Code",Consolas,monospace; font-size:13px; }
+  .badge { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); margin-right:16px; }
+  .graph-diagram { text-align:center; padding:24px; background:var(--tag-bg); border-radius:8px; font-family:monospace; font-size:13px; line-height:2.2; white-space:pre; }
+  .toc a { color:var(--accent); text-decoration:none; }
+  .toc li { margin:4px 0; }
+</style>
+</head>
+<body>
+
+<p style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Product Requirements Document · v1.0 · 2026-06-18</p>
+<h1>MedForge</h1>
+<p class="subtitle">医疗AI成长引擎 — 面向医疗AI开发者的一站式学习与项目导航平台</p>
+
+<div class="highlight">
+  <strong>一句话定位：</strong>帮助医学背景学生进入医疗AI领域的智能成长引擎。<br>
+  <strong>核心差异：</strong>不是资源导航站。是基于知识图谱推理 + LLM解释的个性化推荐系统。
+</div>
+
+<!-- TOC -->
+<div class="card toc">
+  <h3 style="margin-top:0;">目录</h3>
+  <ol>
+    <li><a href="#s1">产品愿景与用户画像</a></li>
+    <li><a href="#s2">MVP 功能定义</a></li>
+    <li><a href="#s3">知识图谱设计（Neo4j）</a></li>
+    <li><a href="#s4">数据库设计（PostgreSQL）</a></li>
+    <li><a href="#s5">API 接口设计</a></li>
+    <li><a href="#s6">前端页面与路由设计</a></li>
+    <li><a href="#s7">推荐算法设计</a></li>
+    <li><a href="#s8">技术架构总览</a></li>
+    <li><a href="#s9">8周开发计划</a></li>
+    <li><a href="#s10">面试应对手册</a></li>
+    <li><a href="#s11">风险与对策</a></li>
+    <li><a href="#s12">附录：种子数据清单</a></li>
+  </ol>
+</div>
+
+<!-- S1: 产品愿景 -->
+<h2 id="s1">1. 产品愿景与用户画像</h2>
+
+<div class="card">
+  <h3>1.1 核心问题</h3>
+  <p>医学信息工程/医学生想进入医疗AI领域，面临三大痛点：</p>
+  <ol>
+    <li><strong>不知道学什么</strong>：课程体系"两条腿走路"，不清楚哪些课对找工作有用</li>
+    <li><strong>不知道怎么学</strong>：没有结构化的学习路径，不知道先学Python还是先学机器学习</li>
+    <li><strong>不知道学了能做什么</strong>：缺乏与岗位匹配的实战项目指引</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h3>1.2 用户画像</h3>
+  <table>
+    <tr><th>画像</th><th>专业背景</th><th>核心需求</th><th>占比</th></tr>
+    <tr><td>医学信息工程学生</td><td>计算机+医学双线</td><td>明确哪些课有用，找到实习方向</td><td>40%</td></tr>
+    <tr><td>临床医学生转AI</td><td>医学为主，编程薄弱</td><td>零基础入门路径，低门槛项目</td><td>30%</td></tr>
+    <tr><td>生物信息学学生</td><td>生物+数据分析</td><td>深度学习进阶，医学场景应用</td><td>15%</td></tr>
+    <tr><td>医疗AI转行人群</td><td>已有编程基础</td><td>快速了解医疗领域特色和数据集</td><td>15%</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>1.3 用户画像输入字段</h3>
+  <pre><code>{
+  "major": "医学信息工程",       // 专业
+  "grade": "大二",               // 年级（大一~研三/已工作）
+  "target_career": "医疗AI算法工程师",  // 目标岗位
+  "skill_level": {               // 当前技能水平（1~5级）
+    "python": 2,
+    "machine_learning": 1,
+    "deep_learning": 0,
+    "medical_imaging": 0
+  },
+  "available_time": "2个月",      // 可用学习时间
+  "weekly_hours": 15              // 每周可投入小时数
+}</code></pre>
+</div>
+
+<!-- S2: MVP功能 -->
+<h2 id="s2">2. MVP 功能定义</h2>
+
+<div class="card">
+  <h3>2.1 暑假 MVP 范围</h3>
+  <table>
+    <tr><th>优先级</th><th>模块</th><th>核心功能</th><th>状态</th></tr>
+    <tr><td>P0</td><td>🗺️ 可视化学习路线</td><td>React Flow节点图，点击展开资源详情，3条路线</td><td>MVP 必做</td></tr>
+    <tr><td>P0</td><td>🎯 AI职业规划</td><td>用户画像输入 → 图谱推理 → LLM生成规划报告</td><td>MVP 必做</td></tr>
+    <tr><td>P1</td><td>🧭 项目推荐系统</td><td>方向×基础×时间 → 推荐匹配项目列表</td><td>MVP 必做</td></tr>
+    <tr><td>P1</td><td>📊 数据集库</td><td>按方向/难度分类，可搜索，关联推荐项目</td><td>MVP 必做</td></tr>
+    <tr><td>P1</td><td>🔧 工具库</td><td>框架/平台/工具推荐，关联技能和项目</td><td>MVP 必做</td></tr>
+    <tr><td>P2</td><td>📈 学习进度追踪</td><td>路线节点标记完成/学习中，计算整体进度%</td><td>MVP 选做</td></tr>
+    <tr><td>P2</td><td>🔐 用户系统</td><td>注册/登录，保存画像和进度</td><td>MVP 选做</td></tr>
+    <tr><td>—</td><td>👥 开发者广场</td><td>社区上传、点赞、评论</td><td>砍掉</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>2.2 学习路线初始三条</h3>
+  <table>
+    <tr><th>路线</th><th>目标岗位</th><th>阶段数</th><th>预计时长</th></tr>
+    <tr><td>路线A</td><td>医学影像AI工程师</td><td>Python → ML → DL → 医学影像 → 医疗大模型</td><td>6-12个月</td></tr>
+    <tr><td>路线B</td><td>医疗NLP工程师</td><td>Python → ML → NLP → 临床文本 → 医疗大模型</td><td>6-12个月</td></tr>
+    <tr><td>路线C</td><td>医学信息系统开发</td><td>前端基础 → 后端 → 数据库 → HIS系统 → 微服务</td><td>4-8个月</td></tr>
+  </table>
+</div>
+
+<!-- S3: 知识图谱 -->
+<h2 id="s3">3. 知识图谱设计（Neo4j）</h2>
+
+<div class="card">
+  <h3>3.1 节点类型</h3>
+  <table>
+    <tr><th>Label</th><th>属性</th><th>初始数量</th></tr>
+    <tr><td><code>Career</code></td><td>id, name, description, difficulty(1-5), category</td><td>8</td></tr>
+    <tr><td><code>Skill</code></td><td>id, name, category, level(1-5), description</td><td>40+</td></tr>
+    <tr><td><code>Project</code></td><td>id, title, difficulty(1-5), duration(天), description, tech_stack</td><td>20+</td></tr>
+    <tr><td><code>Dataset</code></td><td>id, name, modality, size, language, source_url, description</td><td>25+</td></tr>
+    <tr><td><code>Tool</code></td><td>id, name, type(Framework/Platform/IDE/Library), url, description</td><td>20+</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>3.2 关系类型</h3>
+  <div class="graph-diagram">
+Career ──[REQUIRES_SKILL {importance:0.9}]──→ Skill
+Skill  ──[PREREQUISITE]──→ Skill
+Skill  ──[PRACTICE_WITH {relevance:0.8}]──→ Project
+Project──[USES_DATASET]──→ Dataset
+Project──[USES_TOOL]──→ Tool
+Skill  ──[USES_TOOL]──→ Tool
+Career ──[RELATED_TO]──→ Career
+  </div>
+</div>
+
+<div class="card">
+  <h3>3.3 核心 Cypher 查询</h3>
+  <pre><code>// 输入目标职业 → 输出推荐链路
+MATCH (c:Career {id: $career_id})-[r1:REQUIRES_SKILL]->(s:Skill)
+WHERE NOT s.id IN $acquired_skill_ids
+OPTIONAL MATCH (s)&lt;-[r2:PRACTICE_WITH]-(p:Project)
+OPTIONAL MATCH (p)-[r3:USES_DATASET]->(d:Dataset)
+OPTIONAL MATCH (p)-[r4:USES_TOOL]->(t:Tool)
+RETURN c.id AS career, s.name AS skill, s.difficulty AS level,
+       collect(DISTINCT {title:p.title, difficulty:p.difficulty}) AS projects,
+       collect(DISTINCT {name:d.name, url:d.source_url}) AS datasets,
+       collect(DISTINCT {name:t.name}) AS tools
+ORDER BY r1.importance DESC
+LIMIT 15</code></pre>
+</div>
+
+<!-- S4: PostgreSQL -->
+<h2 id="s4">4. 数据库设计（PostgreSQL）</h2>
+
+<div class="card">
+  <h3>4.1 ER 表结构</h3>
+  <pre><code>-- 用户表
+CREATE TABLE users (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  email VARCHAR(255) UNIQUE NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  major VARCHAR(100),
+  grade VARCHAR(20),
+  target_career VARCHAR(100),
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- 用户画像（可编辑的技能自评）
+CREATE TABLE user_profiles (
+  user_id UUID REFERENCES users(id) PRIMARY KEY,
+  skill_levels JSONB DEFAULT '{}',    -- {"python":2, "ml":1}
+  weekly_hours INT DEFAULT 10,
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- 学习进度
+CREATE TABLE user_progress (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id),
+  roadmap_id VARCHAR(50) NOT NULL,     -- 对应路线节点ID
+  status VARCHAR(20) DEFAULT 'locked', -- locked | in_progress | completed
+  completed_at TIMESTAMPTZ,
+  UNIQUE(user_id, roadmap_id)
+);
+
+-- 收藏
+CREATE TABLE favorites (
+  user_id UUID REFERENCES users(id),
+  resource_type VARCHAR(20),           -- project | dataset | tool
+  resource_id VARCHAR(50),
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  PRIMARY KEY (user_id, resource_type, resource_id)
+);
+
+-- 资源表（缓存/管理用，主数据在Neo4j）
+CREATE TABLE resources (
+  id VARCHAR(50) PRIMARY KEY,
+  type VARCHAR(20),
+  title VARCHAR(255),
+  description TEXT,
+  metadata JSONB,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);</code></pre>
+</div>
+
+<div class="highlight">
+  <strong>职责分离原则：</strong>PostgreSQL 管用户业务数据（登录、进度、收藏），Neo4j 管知识图谱（只读，作为全局静态医疗AI知识库）。用户操作不写入 Neo4j，避免双写问题。
+</div>
+
+<!-- S5: API -->
+<h2 id="s5">5. API 接口设计</h2>
+
+<div class="card">
+  <h3>5.1 核心接口清单</h3>
+  <table>
+    <tr><th>方法</th><th>端点</th><th>说明</th><th>数据源</th></tr>
+    <tr><td>POST</td><td>/api/career-plan</td><td>AI职业规划：画像→图谱→LLM报告</td><td>Neo4j + LLM</td></tr>
+    <tr><td>GET</td><td>/api/roadmap/:career_id</td><td>获取学习路线节点数据</td><td>Neo4j</td></tr>
+    <tr><td>GET</td><td>/api/roadmap/:career_id/flow</td><td>获取React Flow格式的节点+边</td><td>Neo4j → JSON</td></tr>
+    <tr><td>POST</td><td>/api/recommend/projects</td><td>项目推荐</td><td>Neo4j + 评分算法</td></tr>
+    <tr><td>GET</td><td>/api/datasets</td><td>数据集列表（搜索/筛选/分页）</td><td>Neo4j</td></tr>
+    <tr><td>GET</td><td>/api/tools</td><td>工具列表</td><td>Neo4j</td></tr>
+    <tr><td>GET</td><td>/api/skill-gap</td><td>技能差距分析</td><td>Neo4j + 用户Progress</td></tr>
+    <tr><td>POST</td><td>/api/auth/register</td><td>注册</td><td>PostgreSQL</td></tr>
+    <tr><td>POST</td><td>/api/auth/login</td><td>登录</td><td>PostgreSQL</td></tr>
+    <tr><td>PUT</td><td>/api/progress</td><td>更新学习进度</td><td>PostgreSQL</td></tr>
+    <tr><td>POST</td><td>/api/favorites</td><td>收藏资源</td><td>PostgreSQL</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>5.2 核心接口示例：职业规划</h3>
+  <pre><code>POST /api/career-plan
+Content-Type: application/json
+
+{
+  "major": "医学信息工程",
+  "grade": "大二",
+  "target_career": "医疗AI算法工程师",
+  "skill_levels": {"python": 2, "ml": 1, "dl": 0, "medical_imaging": 0},
+  "weekly_hours": 15
+}
+
+→ 200 OK
+{
+  "profile": { "major":"...", "grade":"大二", ... },
+  "recommended_skills": [
+    { "name":"Python", "level":3, "current":2, "gap":1 },
+    { "name":"PyTorch", "level":4, "current":0, "gap":4 }
+  ],
+  "recommended_projects": [
+    { "title":"肺炎识别系统", "difficulty":3, "duration":30,
+      "tech_stack":["PyTorch","MONAI"], "datasets":["ChestXray14"] }
+  ],
+  "skill_gap_percentage": 37,
+  "explanation": "根据你的背景，建议先巩固Python基础，再学习..."
+}</code></pre>
+</div>
+
+<!-- S6: 前端 -->
+<h2 id="s6">6. 前端页面与路由设计</h2>
+
+<div class="card">
+  <h3>6.1 页面路由</h3>
+  <table>
+    <tr><th>路由</th><th>页面</th><th>核心组件</th><th>状态</th></tr>
+    <tr><td><code>/</code></td><td>首页</td><td>Hero + 三大入口卡片 + 数据展示</td><td>MVP</td></tr>
+    <tr><td><code>/career-plan</code></td><td>AI职业规划</td><td>表单 → 加载动画 → 结果报告</td><td>MVP</td></tr>
+    <tr><td><code>/roadmap/:id</code></td><td>学习路线详情</td><td>React Flow画布 + 侧边详情面板</td><td>MVP</td></tr>
+    <tr><td><code>/projects</code></td><td>项目库</td><td>筛选栏 + 卡片列表 + AI推荐按钮</td><td>MVP</td></tr>
+    <tr><td><code>/projects/:id</code></td><td>项目详情</td><td>Markdown内容 + 关联数据集/工具</td><td>MVP</td></tr>
+    <tr><td><code>/datasets</code></td><td>数据集库</td><td>搜索 + 分类筛选 + 表格/卡片</td><td>MVP</td></tr>
+    <tr><td><code>/tools</code></td><td>工具库</td><td>分类卡片</td><td>MVP</td></tr>
+    <tr><td><code>/login</code></td><td>登录</td><td>邮箱/密码表单</td><td>P2</td></tr>
+    <tr><td><code>/dashboard</code></td><td>个人仪表盘</td><td>画像 + 学习进度 + 收藏</td><td>P2</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>6.2 React Flow 路线图节点设计</h3>
+  <pre><code>// 路线图节点数据模型（FastAPI → 前端）
+{
+  "nodes": [
+    {
+      "id": "skill_python",
+      "type": "skillNode",          // 自定义节点类型
+      "position": { "x": 250, "y": 0 },
+      "data": {
+        "label": "Python基础",
+        "status": "in_progress",    // locked | available | in_progress | completed
+        "category": "编程基础",
+        "difficulty": 1,
+        "resources": [              // 点击展开
+          { "type":"video", "title":"B站·Python教程", "url":"..." },
+          { "type":"doc", "title":"Python官方文档", "url":"..." },
+          { "type":"project", "title":"练习：数据分析入门", "id":"proj_001" }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_py_ml",
+      "source": "skill_python",
+      "target": "skill_ml",
+      "animated": true,
+      "style": { "stroke": "#10b981" }
+    }
+  ]
+}</code></pre>
+  <p style="font-size:13px;color:var(--muted);margin-top:8px;">坐标由后端 <code>networkx</code> 计算（tree layout），前端直接渲染，避免客户端布局卡顿。</p>
+</div>
+
+<!-- S7: 推荐算法 -->
+<h2 id="s7">7. 推荐算法设计</h2>
+
+<div class="card">
+  <h3>7.1 三阶段演进路线</h3>
+  <div class="phase"><div class="phase-num">1</div><div><strong>规则推荐（第1-5周）</strong><br>职业→技能→项目，硬编码映射表，确保有内容返回</div></div>
+  <div class="phase"><div class="phase-num">2</div><div><strong>图谱推荐（第5-7周）</strong><br>Cypher多跳查询 + 加权评分，Skill Gap Analysis</div></div>
+  <div class="phase"><div class="phase-num">3</div><div><strong>LLM增强（第7-8周）</strong><br>图谱输出→LLM润色为人话解释，不替代推理，只负责表达</div></div>
+</div>
+
+<div class="card">
+  <h3>7.2 项目推荐评分公式</h3>
+  <pre><code>score = 0.40 × skill_match(p.required, user.skills)
+      + 0.30 × difficulty_match(p.difficulty, user.level)
+      + 0.20 × time_match(p.duration, user.available_time)
+      + 0.10 × career_relevance(p, user.target_career)</code></pre>
+</div>
+
+<!-- S8: 架构 -->
+<h2 id="s8">8. 技术架构总览</h2>
+
+<div class="graph-diagram" style="text-align:left; font-size:13px; line-height:2.4;">
+┌─────────────────────────────────────────────────┐
+│                    前端 (Vercel)                   │
+│  Next.js 15 + TypeScript + Tailwind + shadcn/ui   │
+│  React Flow (路线图) · Framer Motion · Zustand    │
+└──────────────────────┬──────────────────────────────┘
+                       │ HTTPS
+┌──────────────────────▼──────────────────────────────┐
+│               后端 API (Railway/Render)              │
+│  FastAPI (Python 3.12)                               │
+│  /api/career-plan  /api/roadmap  /api/recommend     │
+│  Swagger 自动文档                                    │
+└──────┬──────────────────────────────┬──────────────┘
+       │                              │
+┌──────▼──────┐              ┌───────▼───────┐
+│ PostgreSQL   │              │   Neo4j Aura  │
+│ (业务数据)    │              │  (知识图谱)    │
+│              │              │               │
+│ · users      │              │ · Career      │
+│ · progress   │              │ · Skill       │
+│ · favorites  │              │ · Project     │
+│ · profiles   │              │ · Dataset     │
+│              │              │ · Tool        │
+└──────────────┘              └───────┬───────┘
+                                      │ (可选, 第七周)
+                              ┌───────▼───────┐
+                              │   LLM API     │
+                              │ DeepSeek/Qwen │
+                              │ (只说人话)     │
+                              └───────────────┘
+</div>
+
+<!-- S9: 8周计划 -->
+<h2 id="s9">9. 8周开发计划</h2>
+
+<table>
+  <tr><th>周次</th><th>阶段</th><th>具体任务</th><th>产出物</th></tr>
+  <tr><td>第1周</td><td>设计 + 数据准备</td><td>Figma低保真 · ER图 · Neo4j schema · 种子数据收集</td><td>PRD定稿 · 数据库建表脚本 · 图谱CSV</td></tr>
+  <tr><td>第2周</td><td>前端框架 + 首页</td><td>Next.js初始化 · Layout/Navbar · 首页Hero+卡片 · 路由骨架</td><td>可访问的首页</td></tr>
+  <tr><td>第3周</td><td>学习路线可视化</td><td>React Flow集成 · 3条路线硬编码数据 · 节点点击展开资源 · 移动端适配</td><td>路线页可交互</td></tr>
+  <tr><td>第4周</td><td>项目库 + 数据集库</td><td>卡片列表+筛选搜索 · 详情页 · 静态数据先行</td><td>项目/数据集/工具可浏览</td></tr>
+  <tr><td>第5周</td><td>FastAPI + PostgreSQL</td><td>用户注册登录 · 画像CRUD · 进度API · Swagger文档</td><td>后端可用</td></tr>
+  <tr><td>第6周</td><td>Neo4j + 推荐系统</td><td>导入种子数据 · Cypher查询 · 规则+图谱推荐 · Skill Gap</td><td>推荐API返回真实结果</td></tr>
+  <tr><td>第7周</td><td>AI接入 + 职业规划</td><td>LLM API对接 · 图谱→LLM解释链路 · 职业规划完整闭环</td><td>AI职业规划可用</td></tr>
+  <tr><td>第8周</td><td>部署 + 上线</td><td>Vercel部署前端 · Railway部署后端 · Neo4j Aura · 域名 · Analytics</td><td>https://medforge.dev 上线</td></tr>
+</table>
+
+<!-- S10: 面试 -->
+<h2 id="s10">10. 面试应对手册</h2>
+
+<div class="card">
+  <h3>Q1: 为什么用 Neo4j？</h3>
+  <p style="color:var(--muted);">❌ "因为知识图谱适合Neo4j"</p>
+  <p>✅ "职业推荐涉及多跳关联查询：职业→技能→项目→数据集→工具。关系数据库需要多表JOIN，图数据库天然适合路径搜索和关联推荐。Neo4j 将 5 跳查询从 O(n⁵) 降到 O(n)。"</p>
+</div>
+
+<div class="card">
+  <h3>Q2: 为什么不用 LLM 直接推荐？</h3>
+  <p>✅ "LLM 存在幻觉问题。职业要求、技能链路属于结构化知识，必须精确。因此图谱负责推理，LLM 只负责将结构化结果翻译成自然语言解释。职责分离。"</p>
+</div>
+
+<div class="card">
+  <h3>Q3: Neo4j 和 PostgreSQL 怎么协同？</h3>
+  <p>✅ "PostgreSQL 管理用户业务数据（登录、进度、收藏），Neo4j 作为只读的全局医疗AI知识图谱。用户操作不写入 Neo4j，避免双写一致性问题。图谱更新走离线批处理。"</p>
+</div>
+
+<div class="card">
+  <h3>Q4: 为什么路线图用 React Flow？</h3>
+  <p>✅ "学习路线本质是有向无环图(DAG)。React Flow 原生支持节点、边、缩放、拖拽，与知识图谱的结构天然一致。后端用 networkx 计算节点坐标，前端只负责渲染。"</p>
+</div>
+
+<div class="card">
+  <h3>Q5: 如果图谱规模扩大怎么办？</h3>
+  <p>✅ "通过缓存高频推荐结果、对节点属性建立索引、复杂推荐异步计算来解决。当前种子数据量约 100 节点，Neo4j 的处理能力上限是亿级。"</p>
+</div>
+
+<!-- S11: 风险 -->
+<h2 id="s11">11. 风险与对策</h2>
+
+<div class="card">
+  <table>
+    <tr><th>风险</th><th>严重度</th><th>对策</th></tr>
+    <tr><td>Neo4j 学习曲线</td><td>中</td><td>第1周集中学 Cypher + 用 Neo4j Browser 可视化调试</td></tr>
+    <tr><td>React Flow 性能</td><td>中</td><td>后端 networkx 预计算坐标，前端只渲染；超过50节点用虚拟化</td></tr>
+    <tr><td>种子数据不足</td><td>高</td><td>第1周手动整理 3 条路线 × 8 职业 × 40 技能 × 20 项目 × 25 数据集</td></tr>
+    <tr><td>国内访问 Neo4j Aura 慢</td><td>中</td><td>备选方案：Neo4j 本地部署或 Docker 容器</td></tr>
+    <tr><td>FastAPI + Next.js 异构</td><td>低</td><td>都走 RESTful JSON，不共享类型，各自独立部署</td></tr>
+  </table>
+</div>
+
+<!-- S12: 种子数据 -->
+<h2 id="s12">12. 附录：种子数据清单</h2>
+
+<div class="grid">
+  <div class="card">
+    <h3>8 个目标职业</h3>
+    <ul>
+      <li>医学影像AI工程师</li>
+      <li>医疗NLP工程师</li>
+      <li>医学信息系统开发</li>
+      <li>医疗AI产品经理</li>
+      <li>生物信息学工程师</li>
+      <li>医疗数据分析师</li>
+      <li>医疗大模型工程师</li>
+      <li>医疗AI研究员</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>25 个公开数据集</h3>
+    <ul>
+      <li><strong>影像</strong>：ChestXray14, MIMIC-CXR, CheXpert, TCIA, BraTS, MSD, LIDC-IDRI</li>
+      <li><strong>NLP</strong>：MIMIC-III, MIMIC-IV, PubMed, BioBERT corpus, i2b2</li>
+      <li><strong>基因组</strong>：dbGaP, GEO, TCGA, 1000 Genomes</li>
+      <li><strong>中文</strong>：CHIP, CBLUE, 中文医疗对话数据集</li>
+      <li><strong>其他</strong>：PhysioNet, OpenNeuro, UK Biobank</li>
+    </ul>
+  </div>
+</div>
+
+<p style="color:var(--muted);font-size:12px;text-align:center;margin-top:48px;">
+  MedForge PRD v1.0 · 综合 GPT / Gemini / 豆包 / 秘塔 四模型评审 · 2026-06-18
+</p>
+
+</body>
+</html>

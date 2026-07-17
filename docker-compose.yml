@@ -1,0 +1,19 @@
+services:
+  neo4j:
+    image: neo4j:5.26-community
+    container_name: medforge-neo4j
+    ports:
+      - "7474:7474"   # HTTP Browser
+      - "7687:7687"   # Bolt (Python driver)
+    environment:
+      - NEO4J_AUTH=neo4j/medforge2026
+      - NEO4J_PLUGINS=["apoc"]
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+      - ./data:/var/lib/neo4j/import/data
+    restart: unless-stopped
+
+volumes:
+  neo4j_data:
+  neo4j_logs:
