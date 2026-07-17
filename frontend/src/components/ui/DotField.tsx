@@ -1,20 +1,21 @@
 "use client";
 
-import { useEffect, useRef, memo, useId } from 'react';
+import { useEffect, useRef, useId } from 'react';
 import './DotField.css';
 
 const TWO_PI = Math.PI * 2;
 
-const DotField = memo(({
-  dotRadius = 1.2,
-  dotSpacing = 16,
-  cursorRadius = 400,
-  bulgeStrength = 55,
-  gradientFrom = 'rgba(52, 211, 153, 0.18)',
-  gradientTo = 'rgba(16, 185, 129, 0.08)',
-  glowColor = '#0a0f14',
-  ...rest
-}) => {
+export default function DotField(props: Record<string, any>) {
+  const {
+    dotRadius = 1.2,
+    dotSpacing = 16,
+    cursorRadius = 400,
+    bulgeStrength = 55,
+    gradientFrom = 'rgba(52, 211, 153, 0.18)',
+    gradientTo = 'rgba(16, 185, 129, 0.08)',
+    glowColor = '#0a0f14',
+    ...rest
+  } = props;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const glowRef = useRef<SVGCircleElement>(null);
   const dotsRef = useRef<Array<{ax:number,sy:number,sx:number,ay:number}>>([]);
@@ -156,7 +157,4 @@ const DotField = memo(({
       </svg>
     </div>
   );
-});
-
-DotField.displayName = 'DotField';
-export default DotField;
+}

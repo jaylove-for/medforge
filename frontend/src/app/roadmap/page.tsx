@@ -19,7 +19,8 @@ const CAREER_IDS = [
 
 // Custom Skill Node
 function SkillNode({ data }: NodeProps) {
-  const lvl = data.level || 1;
+  const d = data as any;
+  const lvl = d.level || 1;
   const lvGradient = [
     "from-emerald-900/60 to-emerald-800/40 border-emerald-500/30",
     "from-emerald-800/60 to-emerald-700/40 border-emerald-400/30",
@@ -27,7 +28,7 @@ function SkillNode({ data }: NodeProps) {
     "from-cyan-800/60 to-teal-700/40 border-cyan-400/30",
     "from-amber-900/50 to-amber-700/30 border-amber-400/30",
   ][Math.min(lvl - 1, 4)];
-  const statusGlow = data.status === "completed" ? "shadow-[0_0_16px_oklch(0.6_0.18_160_/_30%)]" : "";
+  const statusGlow = d.status === "completed" ? "shadow-[0_0_16px_oklch(0.6_0.18_160_/_30%)]" : "";
 
   return (
     <div className={`px-4 py-3 rounded-2xl border bg-gradient-to-b ${lvGradient} ${statusGlow}
@@ -37,12 +38,12 @@ function SkillNode({ data }: NodeProps) {
         <span className="text-[10px] font-mono text-emerald-400/60 bg-emerald-500/10 px-1.5 py-0.5 rounded">
           Lv.{lvl}
         </span>
-        {data.importance > 0.9 && <span className="text-[9px] text-amber-400/70">★核心</span>}
+        {d.importance > 0.9 && <span className="text-[9px] text-amber-400/70">★核心</span>}
       </div>
-      <div className="font-bold text-sm text-stone-100 mb-1">{data.label}</div>
-      {data.projects && data.projects.length > 0 && (
+      <div className="font-bold text-sm text-stone-100 mb-1">{d.label}</div>
+      {d.projects && d.projects.length > 0 && (
         <div className="text-[10px] text-emerald-400/50 mt-1.5 pt-1.5 border-t border-emerald-500/10 leading-relaxed">
-          {data.projects.slice(0, 2).map((p: string, i: number) => (
+          {d.projects.slice(0, 2).map((p: string, i: number) => (
             <span key={i} className="block truncate">📌 {p}</span>
           ))}
         </div>
@@ -66,7 +67,6 @@ export default function RoadmapPage() {
     setError("");
     try {
       const data = await fetchRoadmap(id);
-      // Add status to nodes, alternate positions
       const enriched = (data.nodes || []).map((n: any, i: number) => ({
         ...n,
         position: {
