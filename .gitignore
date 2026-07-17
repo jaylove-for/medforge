@@ -3,6 +3,8 @@ __pycache__/
 *.pyc
 backend/venv/
 node_modules/
+frontend/node_modules/
+frontend/.next/
 .next/
 out/
 temp_*
