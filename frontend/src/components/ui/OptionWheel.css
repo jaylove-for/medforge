@@ -1,0 +1,40 @@
+.option-wheel {
+  --ow-text-color: #a6a6a6;
+  --ow-active-color: #34d399;
+  --ow-font-size: 2.5rem;
+
+  position: relative;
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  outline: none;
+  border-radius: 16px;
+  background: oklch(0.13 0.015 245 / 60%);
+  border: 1px solid oklch(0.55 0.12 160 / 12%);
+}
+
+.option-wheel--dragging {
+  cursor: grabbing;
+}
+
+.option-wheel__item {
+  position: absolute;
+  top: 50%;
+  left: 32px;
+  white-space: nowrap;
+  font-size: var(--ow-font-size);
+  line-height: 1;
+  font-weight: 300;
+  transform-origin: left center;
+  cursor: pointer;
+  will-change: transform, opacity, filter;
+  color: color-mix(in srgb, var(--ow-active-color) calc(var(--ow-p, 0) * 100%), var(--ow-text-color));
+  transition: font-weight 0.2s;
+}
+
+.option-wheel__item--selected {
+  font-weight: 600;
+}
